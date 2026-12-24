@@ -1,0 +1,83 @@
+﻿<Window x:Class="Ghiotto.App.GattoWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:Ghiotto.App"
+        Title="Ghiotto" WindowStyle="None" AllowsTransparency="True" Background="{x:Null}"
+        ShowInTaskbar="False" ResizeMode="NoResize" SizeToContent="WidthAndHeight"
+        ShowActivated="False" Topmost="False" UseLayoutRounding="True">
+    <StackPanel x:Name="Radice" Background="{x:Null}">
+        <Grid x:Name="Palco" Background="{x:Null}" HorizontalAlignment="Center">
+            <Image x:Name="Gatto" Stretch="Fill" RenderOptions.BitmapScalingMode="HighQuality" Cursor="Hand"/>
+            <local:Bolla x:Name="Bolla"/>
+            <!-- maniglia per ingrandire/rimpicciolire: appare passando col mouse -->
+            <Border x:Name="Maniglia" Width="26" Height="26" CornerRadius="13" HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                    Margin="0,0,4,4" Background="#B0FFFFFF" BorderBrush="#40000000" BorderThickness="1" Cursor="SizeNWSE"
+                    Opacity="0" ToolTip="Trascina per cambiare grandezza">
+                <Path Data="M 6,18 L 18,6 M 11,18 L 18,11 M 16,18 L 18,16" Stroke="#707070" StrokeThickness="1.6"
+                      HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+        </Grid>
+        <!-- riquadro a pillola: cosa si sono detti + casella per scrivere -->
+        <Border x:Name="Pillola" CornerRadius="24" Margin="6,2,6,6" Padding="16,8,10,8" HorizontalAlignment="Stretch"
+                BorderThickness="1" BorderBrush="#90FFFFFF">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                    <GradientStop Color="#F2FFFFFF" Offset="0"/>
+                    <GradientStop Color="#E6F1F3F8" Offset="1"/>
+                </LinearGradientBrush>
+            </Border.Background>
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="18" ShadowDepth="3" Opacity="0.28" Color="#203040"/>
+            </Border.Effect>
+            <StackPanel>
+                <!-- al massimo ~5 righe: il riquadro non cresce oltre, il testo lungo scorre (cosi' il gatto non si sposta) -->
+                <ScrollViewer x:Name="Righe" MaxHeight="112" Style="{StaticResource ScorriMac}" Padding="0,4,0,4" Focusable="False">
+                    <StackPanel>
+                        <TextBlock x:Name="RigaPapa" TextWrapping="Wrap" FontSize="16" Margin="0,2,0,0" Visibility="Collapsed"/>
+                        <TextBlock x:Name="RigaGhiotto" TextWrapping="Wrap" FontSize="16" Margin="0,2,0,4" Visibility="Collapsed"/>
+                    </StackPanel>
+                </ScrollViewer>
+                <!-- mentre si scrive: le ultime cose usate che cominciano cosi' ("v" → VLC). Invio apre la prima, un clic apre quella scelta. -->
+                <StackPanel x:Name="Proposte" Visibility="Collapsed" Margin="0,0,0,4"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBox x:Name="Scrivi" FontSize="17" BorderThickness="0" Background="Transparent" VerticalContentAlignment="Center"
+                             MinHeight="32" Padding="2,0" AcceptsReturn="False"/>
+                    <TextBlock x:Name="Suggerimento" Text="Scrivi qui a Ghiotto…" FontSize="17" Foreground="#8A8F98"
+                               VerticalAlignment="Center" Margin="4,0" IsHitTestVisible="False"/>
+                    <!-- la rotella: Ghiotto sta leggendo i nomi dei file del computer (la prima volta) o i documenti nuovi -->
+                    <StackPanel x:Name="Rotella" Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="6,0,0,0"
+                                Visibility="Collapsed" Background="Transparent"
+                                ToolTip="Sto imparando dove sono i file del computer. Puoi gia' usarmi: la ricerca migliora man mano.">
+                        <Canvas x:Name="RotellaPunti" Width="24" Height="24" RenderTransformOrigin="0.5,0.5">
+                            <Canvas.RenderTransform><RotateTransform x:Name="RotellaGiro"/></Canvas.RenderTransform>
+                        </Canvas>
+                        <TextBlock x:Name="RotellaPct" FontSize="14" FontWeight="SemiBold" Foreground="#5A6070" VerticalAlignment="Center"
+                                   Margin="6,0,0,0" MinWidth="36"/>
+                    </StackPanel>
+                    <Button x:Name="Invia" Grid.Column="2" Width="34" Height="34" Margin="6,0,0,0" Cursor="Hand" ToolTip="Manda"
+                            BorderThickness="0" Focusable="False">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border x:Name="b" CornerRadius="17" Background="#FF3A86F7">
+                                    <Path Data="M 0,8 L 8,0 L 16,8 M 8,0 L 8,16" Stroke="White" StrokeThickness="2.6"
+                                          StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                          HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#FF2B6FD6"/></Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+                </Grid>
+            </StackPanel>
+        </Border>
+        <!-- i tasti sotto la barra: si cerca solo tra le app, le cartelle, i file, le email, gli appuntamenti, i video, la musica o le foto -->
+        <UniformGrid x:Name="Filtri" Rows="1" Margin="8,2,8,6"/>
+    </StackPanel>
+</Window>

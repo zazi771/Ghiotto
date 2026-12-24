@@ -1,0 +1,26 @@
+[package]
+name = "ghiotto_cerca"
+version = "0.1.0"
+edition = "2021"
+description = "Ricerca di file, cartelle, app e impostazioni per Ghiotto (indice locale, in memoria, su tutti i dischi)"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rayon = "1"
+jwalk = "0.8"
+notify = "6"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+quick-xml = "0.36"
+pdf-extract = "0.7"
+rusqlite = { version = "0.32", features = ["bundled"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+strip = true
+panic = "unwind"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = ["Win32_Storage_FileSystem", "Win32_Foundation", "Win32_System_Threading"] }

@@ -1,0 +1,52 @@
+# Ghiotto - sidecar vocale. Python 3.11 64 bit, Windows 10/11, solo CPU.
+#
+# Installazione (venv su D:, niente su C:):
+#   py -3.11 -m venv D:\Ghiotto\py
+#   set PIP_CACHE_DIR=D:\Ghiotto\cache\pip
+#   D:\Ghiotto\py\Scripts\python -m pip install --upgrade pip
+#   D:\Ghiotto\py\Scripts\python -m pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
+#   D:\Ghiotto\py\Scripts\python -m pip install --no-deps chatterbox-tts==0.1.7
+#
+# Note:
+# - Su Windows il torch di PyPI e' gia' la build solo-CPU; l'indice
+#   https://download.pytorch.org/whl/cpu serve soprattutto su Linux (evita i ~2 GB di CUDA)
+#   e non fa danni su Windows.
+# - chatterbox-tts va installato con --no-deps: tra le sue dipendenze dichiarate c'e' gradio
+#   (interfaccia web, centinaia di MB) che qui non serve. Le dipendenze vere sono elencate sotto
+#   con le stesse versioni che chatterbox 0.1.7 fissa per Python < 3.13.
+# - spacy-pkuseg (cinese) e pykakasi (giapponese) non servono per l'italiano: il tokenizer
+#   li importa solo se servono / stampa un avviso nel log se mancano. Non li installiamo.
+# - Insieme verificato: risolto con `uv pip compile --python-version 3.11 --python-platform windows`
+#   (100 pacchetti, ~480 MB di wheel). La combinazione transformers 5.2.0 + diffusers 0.29.0 +
+#   safetensors 0.5.3 + huggingface_hub 1.33 e' stata provata con chatterbox 0.1.7 (carica e sintetizza).
+
+# --- PyTorch (CPU) ---
+torch==2.6.0
+torchaudio==2.6.0
+
+# --- Chatterbox (installato a parte con --no-deps, vedi sopra) e sue dipendenze ---
+numpy==1.26.4
+librosa==0.11.0
+s3tokenizer==0.3.0
+transformers==5.2.0
+diffusers==0.29.0
+safetensors==0.5.3
+resemble-perth==1.0.1
+conformer==0.3.2
+pyloudnorm==0.2.0
+omegaconf==2.3.0
+
+# --- Riconoscimento vocale ---
+faster-whisper==1.2.1
+ctranslate2==4.6.0
+onnxruntime==1.20.1
+silero-vad==6.3
+webrtcvad-wheels==2.0.14.post1
+
+# --- Audio ---
+sounddevice==0.5.6
+soundfile==0.13.1
+scipy==1.14.1
+
+# --- serve a una libreria del riconoscimento vocale (pkg_resources); le versioni nuove non lo includono piu' ---
+setuptools<81

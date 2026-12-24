@@ -1,0 +1,234 @@
+﻿<Window x:Class="Ghiotto.App.PannelloImpostazioni"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Impostazioni di Ghiotto" WindowStyle="None" AllowsTransparency="True" Background="{x:Null}"
+        ShowInTaskbar="False" ResizeMode="NoResize" Topmost="True" Width="440" SizeToContent="Height"
+        UseLayoutRounding="True" FontFamily="Segoe UI Variable Text, Segoe UI" Foreground="#1C1C1E">
+    <Window.Resources>
+        <!-- interruttore verde stile telefono -->
+        <Style x:Key="Interruttore" TargetType="CheckBox">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="CheckBox">
+                        <Grid Width="62" Height="36" Background="Transparent">
+                            <Border x:Name="Pista" CornerRadius="18" Background="#33787880"/>
+                            <Ellipse x:Name="Pomello" Width="30" Height="30" Fill="White" HorizontalAlignment="Left" Margin="3,0,0,0">
+                                <Ellipse.Effect><DropShadowEffect BlurRadius="6" ShadowDepth="1" Opacity="0.25"/></Ellipse.Effect>
+                            </Ellipse>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Pista" Property="Background" Value="#34C759"/>
+                                <Setter TargetName="Pomello" Property="HorizontalAlignment" Value="Right"/>
+                                <Setter TargetName="Pomello" Property="Margin" Value="0,0,3,0"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="Scheda" TargetType="Border">
+            <Setter Property="Background" Value="#B3FFFFFF"/>
+            <Setter Property="CornerRadius" Value="22"/>
+            <Setter Property="Padding" Value="18,14"/>
+            <Setter Property="Margin" Value="0,0,0,10"/>
+        </Style>
+        <Style x:Key="Voce" TargetType="TextBlock"><Setter Property="FontSize" Value="20"/></Style>
+        <Style x:Key="Sotto" TargetType="TextBlock"><Setter Property="FontSize" Value="14"/><Setter Property="Foreground" Value="#6B6B70"/></Style>
+        <Style x:Key="Tasto" TargetType="Button">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="Foreground" Value="#1C1C1E"/>
+            <Setter Property="Background" Value="#B3FFFFFF"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="B" Background="{TemplateBinding Background}" CornerRadius="20" Padding="8,12" Height="72">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="Opacity" Value="0.85"/></Trigger>
+                            <Trigger Property="IsPressed" Value="True"><Setter TargetName="B" Property="Opacity" Value="0.7"/></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="Piccolo" TargetType="Button">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Foreground" Value="#007AFF"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="B" Background="#24787880" CornerRadius="12" Padding="14,8">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="Opacity" Value="0.8"/></Trigger>
+                            <Trigger Property="IsEnabled" Value="False"><Setter TargetName="B" Property="Opacity" Value="0.4"/></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+    <Grid x:Name="Contenitore" Margin="18">
+        <Grid.Effect><DropShadowEffect BlurRadius="30" ShadowDepth="8" Opacity="0.30" Color="#1A2533"/></Grid.Effect>
+        <Border x:Name="Forma" CornerRadius="40">
+            <Grid>
+                <Border x:Name="Sfondo" Margin="-30">
+                    <Border.Effect><BlurEffect Radius="24" KernelType="Gaussian"/></Border.Effect>
+                </Border>
+                <Border Background="#99F6F4FA"/>
+                <Border>
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                            <GradientStop Color="#60FFFFFF" Offset="0"/>
+                            <GradientStop Color="#10FFFFFF" Offset="0.5"/>
+                            <GradientStop Color="#28FFFFFF" Offset="1"/>
+                        </LinearGradientBrush>
+                    </Border.Background>
+                </Border>
+            </Grid>
+        </Border>
+        <Border CornerRadius="40" BorderThickness="1.5">
+            <Border.BorderBrush>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                    <GradientStop Color="#F0FFFFFF" Offset="0"/>
+                    <GradientStop Color="#50FFFFFF" Offset="0.6"/>
+                    <GradientStop Color="#90FFFFFF" Offset="1"/>
+                </LinearGradientBrush>
+            </Border.BorderBrush>
+        </Border>
+        <ScrollViewer x:Name="Scorri" Style="{StaticResource ScorriMac}" Padding="0,44,10,44">
+        <StackPanel Margin="22,20,22,22">
+            <DockPanel Margin="0,0,0,14">
+                <Border Width="50" Height="50" CornerRadius="25" Background="White">
+                    <Border.Clip><EllipseGeometry Center="25,25" RadiusX="25" RadiusY="25"/></Border.Clip>
+                    <Image Source="gatto_icona.png" Stretch="UniformToFill"/>
+                </Border>
+                <Button x:Name="Chiudi" DockPanel.Dock="Right" Width="36" Height="36" Cursor="Hand" ToolTip="Chiudi" VerticalAlignment="Center">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border CornerRadius="18" Background="#40787880">
+                                <TextBlock Text="✕" FontSize="16" Foreground="#3C3C43" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+                <TextBlock Text="Ghiotto" FontSize="28" FontWeight="Bold" VerticalAlignment="Center" Margin="14,0,0,0"/>
+            </DockPanel>
+
+            <Border Style="{StaticResource Scheda}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource Voce}" Text="Avvisami prima"/>
+                    <TextBlock Style="{StaticResource Sotto}" Text="degli appuntamenti"/>
+                    <Border Background="#24787880" CornerRadius="14" Padding="3" Margin="0,10,0,0">
+                        <UniformGrid x:Name="Preavviso" Rows="1"/>
+                    </Border>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Scheda}">
+                <StackPanel>
+                    <DockPanel>
+                        <CheckBox x:Name="WhatsApp" DockPanel.Dock="Right" Style="{StaticResource Interruttore}" VerticalAlignment="Center"/>
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource Voce}" Text="Impegni su WhatsApp"/>
+                            <TextBlock x:Name="WhatsAppSotto" Style="{StaticResource Sotto}" Text="ogni mattina, solo a te"/>
+                        </StackPanel>
+                    </DockPanel>
+                    <TextBlock Style="{StaticResource Sotto}" Text="Il tuo numero WhatsApp (con +39)" Margin="0,12,0,0"/>
+                    <DockPanel Margin="0,6,0,0">
+                        <Button x:Name="WaProva" DockPanel.Dock="Right" Style="{StaticResource Piccolo}" Content="Prova" Margin="8,0,0,0"/>
+                        <Border Background="White" CornerRadius="12" Padding="10,6">
+                            <Grid>
+                                <TextBlock x:Name="WaSegnaposto" Text="+39 ..." Foreground="#A0A0A5" FontSize="17" IsHitTestVisible="False" VerticalAlignment="Center"/>
+                                <TextBox x:Name="WaNumero" FontSize="17" BorderThickness="0" Background="Transparent" VerticalAlignment="Center" InputScope="TelephoneNumber"/>
+                            </Grid>
+                        </Border>
+                    </DockPanel>
+                    <StackPanel x:Name="WaDettagli" Margin="0,10,0,0">
+                        <TextBlock Style="{StaticResource Sotto}" Text="a che ora chiedermi se mandarli"/>
+                        <Border Background="#24787880" CornerRadius="14" Padding="3" Margin="0,6,0,0">
+                            <UniformGrid x:Name="WaOra" Rows="1"/>
+                        </Border>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Scheda}">
+                <DockPanel>
+                    <CheckBox x:Name="AvvioAuto" DockPanel.Dock="Right" Style="{StaticResource Interruttore}" VerticalAlignment="Center"/>
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource Voce}" Text="Parti all'accensione"/>
+                        <TextBlock Style="{StaticResource Sotto}" Text="del computer"/>
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <Border Style="{StaticResource Scheda}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource Voce}" Text="Grandezza di Ghiotto"/>
+                    <Border Background="#24787880" CornerRadius="14" Padding="3" Margin="0,10,0,0">
+                        <UniformGrid x:Name="Grandezza" Rows="1"/>
+                    </Border>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Scheda}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource Voce}" Text="Calendari del telefono"/>
+                    <TextBlock x:Name="StatoCalendari" Style="{StaticResource Sotto}" TextWrapping="Wrap"/>
+                    <UniformGrid Rows="1" Margin="0,10,0,0">
+                        <Button x:Name="Google" Style="{StaticResource Piccolo}" Content="Collega Google" Margin="0,0,4,0"/>
+                        <Button x:Name="Microsoft" Style="{StaticResource Piccolo}" Content="Collega Outlook" Margin="4,0,0,0"/>
+                    </UniformGrid>
+                    <!-- guida in 3 passi: si apre premendo Google o Outlook -->
+                    <StackPanel x:Name="Guida" Visibility="Collapsed" Margin="0,14,0,0">
+                        <TextBlock x:Name="GuidaTitolo" FontSize="17" FontWeight="SemiBold"/>
+                        <TextBlock x:Name="Passo1" Style="{StaticResource Sotto}" FontSize="15" TextWrapping="Wrap" Margin="0,8,0,0"/>
+                        <Button x:Name="ApriPagina" Style="{StaticResource Piccolo}" HorizontalAlignment="Left" Margin="0,6,0,0"/>
+                        <TextBlock x:Name="Passo2" Style="{StaticResource Sotto}" FontSize="15" TextWrapping="Wrap" Margin="0,10,0,0"/>
+                        <TextBlock Style="{StaticResource Sotto}" FontSize="15" TextWrapping="Wrap" Margin="0,10,0,0"
+                                   Text="3. Incolla il link qui sotto (tasto destro → Incolla) e premi Collega."/>
+                        <DockPanel Margin="0,6,0,0">
+                            <Button x:Name="CollegaLink" DockPanel.Dock="Right" Style="{StaticResource Piccolo}" Content="Collega" Margin="8,0,0,0"/>
+                            <Border Background="White" CornerRadius="12" Padding="10,6">
+                                <Grid>
+                                    <TextBlock x:Name="LinkSegnaposto" Text="Incolla qui il link…" Foreground="#A0A0A5" FontSize="16" IsHitTestVisible="False" VerticalAlignment="Center"/>
+                                    <TextBox x:Name="Link" FontSize="16" BorderThickness="0" Background="Transparent" VerticalAlignment="Center"/>
+                                </Grid>
+                            </Border>
+                        </DockPanel>
+                    </StackPanel>
+                    <Button x:Name="ScollegaLink" Style="{StaticResource Piccolo}" Content="Scollega i calendari col link" Foreground="#FF3B30"
+                            HorizontalAlignment="Left" Margin="0,10,0,0" Visibility="Collapsed"/>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Scheda}">
+                <DockPanel>
+                    <CheckBox x:Name="Posta" DockPanel.Dock="Right" Style="{StaticResource Interruttore}" VerticalAlignment="Center"/>
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource Voce}" Text="Cerca nelle mail"/>
+                        <TextBlock x:Name="StatoPosta" Style="{StaticResource Sotto}" Text="di Thunderbird, solo lettura" TextWrapping="Wrap"/>
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <UniformGrid Rows="1" Margin="0,2,0,0">
+                <Button x:Name="Calendario" Style="{StaticResource Tasto}" Margin="0,0,5,0">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="📅" FontFamily="Segoe UI Emoji" FontSize="20" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                        <TextBlock Text="Calendario" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+                <Button x:Name="Nascondi" Style="{StaticResource Tasto}" Content="Nascondi" Background="#FF3B30" Foreground="White" Margin="5,0,0,0"/>
+            </UniformGrid>
+        </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>

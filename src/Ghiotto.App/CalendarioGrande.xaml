@@ -1,0 +1,44 @@
+﻿<Window x:Class="Ghiotto.App.CalendarioGrande"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Calendario di Ghiotto" Width="1180" Height="780" MinWidth="900" MinHeight="600"
+        WindowStartupLocation="CenterScreen" Style="{StaticResource Finestra}" Icon="gatto.ico">
+    <Grid Margin="20">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="360"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <!-- intestazione mese -->
+        <DockPanel Margin="0,0,0,12">
+            <Button x:Name="Oggi" Style="{StaticResource BottoneChiaro}" Content="Oggi" DockPanel.Dock="Left"/>
+            <Button x:Name="Prima" Style="{StaticResource BottoneChiaro}" Content="‹" FontSize="22" Padding="16,2" Margin="12,0,4,0" DockPanel.Dock="Left"/>
+            <Button x:Name="Dopo" Style="{StaticResource BottoneChiaro}" Content="›" FontSize="22" Padding="16,2" DockPanel.Dock="Left"/>
+            <TextBlock x:Name="Mese" FontSize="30" FontWeight="SemiBold" Margin="18,0,0,0" VerticalAlignment="Center"/>
+        </DockPanel>
+        <UniformGrid x:Name="Intestazione" Grid.Row="1" Columns="7" Margin="0,0,0,4"/>
+        <UniformGrid x:Name="Griglia" Grid.Row="2" Columns="7" Rows="6"/>
+        <!-- giorno scelto -->
+        <Border Grid.Column="1" Grid.RowSpan="3" Style="{StaticResource Scheda}" Margin="18,0,0,0">
+            <DockPanel>
+                <TextBlock x:Name="GiornoScelto" DockPanel.Dock="Top" FontSize="24" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                <StackPanel DockPanel.Dock="Bottom" Margin="0,12,0,0">
+                    <TextBlock Text="Nuovo appuntamento" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                    <TextBox x:Name="NuovoTitolo" ToolTip="Cosa (es. visita oculistica)"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                        <TextBlock Text="Ore" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                        <ComboBox x:Name="NuovaOra" Width="110" IsEditable="True"/>
+                        <Button x:Name="Aggiungi" Style="{StaticResource Bottone}" Content="Aggiungi" Margin="12,0,0,0"/>
+                    </StackPanel>
+                </StackPanel>
+                <ScrollViewer Style="{StaticResource ScorriMac}" Margin="0,12,0,0">
+                    <StackPanel x:Name="ListaGiorno"/>
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+    </Grid>
+</Window>

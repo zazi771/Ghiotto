@@ -1,0 +1,27 @@
+# solo i sorgenti: tutto il resto (modelli, pacchetti, prove, build) resta fuori
+/*
+!/.gitignore
+!/src/
+!/tests/
+!/cerca/
+!/voce/
+!/installa/
+!/strumenti_test/
+!/README.md
+!/LICENSE
+!/Ghiotto.sln
+!/Modi_di_dire.txt
+/cerca/*
+!/cerca/src/
+!/cerca/tests/
+!/cerca/examples/
+!/cerca/Cargo.toml
+!/cerca/Cargo.lock
+!/cerca/sinonimi.txt
+/voce/*
+!/voce/*.py
+!/voce/requirements*.txt
+!/voce/frasi_extra.txt
+**/bin/
+**/obj/
+**/__pycache__/

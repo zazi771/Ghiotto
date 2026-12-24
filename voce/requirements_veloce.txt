@@ -1,0 +1,12 @@
+# Motore vocale veloce (tutto ONNX, niente torch)
+# Versioni fissate: quelle con cui Ghiotto e' stato provato (un computer nuovo non deve prendere versioni piu' recenti mai provate).
+piper-tts==1.9.2
+onnx-asr[cpu,hub]==0.13.0
+onnxruntime==1.20.1
+numpy==1.26.4
+tokenizers==0.22.2
+huggingface_hub==1.33.0
+sounddevice==0.5.6
+soundfile==0.13.1
+scipy==1.14.1
+pyloudnorm==0.2.0

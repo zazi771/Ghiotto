@@ -1,0 +1,119 @@
+﻿GHIOTTO - il gatto che ricorda gli appuntamenti
+================================================
+
+INSTALLAZIONE (una volta sola, serve internet)
+----------------------------------------------
+1. Estrai TUTTO lo zip in una cartella qualsiasi (anche il Desktop).
+2. Doppio clic su  INSTALLA.cmd
+3. Scegli il disco con le frecce e premi Invio. Tutto finisce nella cartella Ghiotto di quel disco:
+   programma, voce, modelli, appuntamenti. Spazio usato: circa 3 GB. Memoria consigliata: almeno 8 GB.
+4. L'installazione scarica da internet Python, il motore voce e il riconoscimento vocale
+   (circa 1,5 GB): 10-20 minuti. Alla fine deve comparire la scritta TUTTO OK.
+5. Ghiotto compare in basso a destra che dorme e si alza da solo.
+   Si avvia da solo ogni volta che si accende il computer
+   (si puo' cambiare: tasto destro sul gatto -> "Accensione del computer").
+6. Se qualcosa si ferma a meta' (internet che cade): rilancia INSTALLA.cmd, riprende da dove era rimasto
+   e non cancella niente.
+
+AGGIORNAMENTI: i pacchetti "Ghiotto_aggiornamento" si installano dopo, con doppio clic su AGGIORNA.cmd.
+Trovano da soli la cartella Ghiotto. Appuntamenti e impostazioni non vengono toccati.
+
+Se Windows mostra "PC protetto da Windows" (SmartScreen): "Ulteriori informazioni" -> "Esegui comunque".
+Il programma non e' firmato perche' e' fatto in casa.
+
+
+COME SI USA
+-----------
+Le frasi che Ghiotto capisce sono nel file  Modi_di_dire.txt  qui accanto.
+In breve:
+- Per chiamarlo si dice "Ehi Ghiotto": compare, si alza e ascolta. Finche' e' in piedi si parla normalmente,
+  senza ripetere il nome. Dopo 30 secondi di silenzio sparisce da solo, senza dire niente;
+  per richiamarlo: "Ehi Ghiotto".
+- Alt + Barra spaziatrice (o l'icona del gatto vicino all'orologio): il gatto compare, si alza e saluta.
+  Di nuovo Alt + Barra spaziatrice: si nasconde.
+- Si puo' scrivere nella barra sotto il gatto e premere Invio. Quello che si scrive, se non e' una richiesta
+  per lui, viene cercato nel computer (i risultati compaiono gia' mentre si scrive).
+  I tasti sotto la barra (App, Cartelle, File, Email, Calendario, Video, Musica, Foto) fanno cercare solo li'.
+- Nell'elenco dei risultati: un clic apre; con il puntatore su una riga la barra spaziatrice mostra l'anteprima
+  (anche delle mail, senza aprire Thunderbird) e la richiude; con l'anteprima aperta le frecce passano
+  al risultato prima o dopo.
+- Appuntamenti: "segna il dentista domani alle 10", "che impegni ho domani?", "cancella il dentista".
+  Prima di segnare o cancellare ripete e chiede conferma ("...giusto?").
+  "appuntamento dentista" senza giorno: chiede "Vuoi che aggiunga un appuntamento o che lo cerchi?".
+- Elenchi degli impegni: "che impegni ho la settimana prossima", "a gennaio", "nel 2027", e anche al passato
+  ("che impegni avevo il mese scorso"). Fino a cinque li dice; se sono di piu' li mostra tutti nell'elenco accanto.
+- Mail: "fammi vedere le mail" le mostra tutte; "le ultime" mostra le 40 piu' recenti, "le ultime 10" quante se ne
+  vogliono; "cerca le mail di Enel", "le mail di novembre" cercano quelle.
+- Per mandarlo via: "no", "basta", "a posto" quando chiede "Ti serve altro?", oppure "nasconditi".
+- Clic sul gatto mentre parla: sta zitto subito.
+- Trascinandolo si sposta. Tasto destro sul gatto: impostazioni.
+- Promemoria: mezz'ora prima (o quanto scelto) Ghiotto bussa sul vetro e lo dice a voce.
+  Si ferma con "si'", "ho capito", "ho fatto"; con "ok" o "va bene" solo se detti col nome ("Ghiotto, ok").
+- Avviso dei giorni prima: da tre giorni prima di un impegno, ogni giorno, all'accensione Ghiotto lo ricorda
+  ("Ti ricordo che domani hai un impegno: alle 10 dal dentista..."). Se oggi ci sono impegni lo dice insieme a quelli
+  di oggi; altrimenti bussa e lo ripete finche' sente "si'" o "ho capito" ("ricordamelo piu' tardi" lo rimanda).
+  Se il computer resta acceso lo ridice la mattina alle 9. Gli impegni di ogni giorno o di ogni settimana
+  non vengono annunciati in anticipo.
+
+Ghiotto NON interpreta mai referti o esami: dice solo se sono arrivati e, se si vuole, apre l'allegato.
+
+
+WHATSAPP (facoltativo, gratis)
+------------------------------
+Serve WhatsApp per computer (quello ufficiale, dal Microsoft Store), gia' collegato al telefono.
+Tasto destro sul gatto -> WhatsApp -> spunta la casella, scegli l'ora e scrivi IL PROPRIO numero.
+I messaggi arrivano solo nella chat "Tu" (te stesso), a nessun altro.
+Ghiotto apre la chat e preme Invio da solo; nessun servizio esterno, nessun rischio di blocco.
+
+
+CALENDARI GOOGLE / OUTLOOK (facoltativo)
+----------------------------------------
+Ghiotto funziona benissimo anche senza: gli appuntamenti restano sul computer.
+Per far arrivare a Ghiotto gli appuntamenti del telefono basta un link, niente chiavi:
+
+  Tasto destro sul gatto -> "Collega Google" (oppure "Collega Outlook")
+  e segui i 3 passi che compaiono nel pannello:
+    1. premi il pulsante: si apre la pagina giusta del calendario;
+    2. copia il link ("Indirizzo segreto in formato iCal" su Google, il link ICS su Outlook);
+    3. incollalo nel riquadro e premi "Collega".
+
+Ghiotto controlla il calendario ogni 10 minuti: appuntamenti nuovi, spostati o cancellati sul telefono
+arrivano da soli. Gli appuntamenti detti a Ghiotto restano sul computer (il link si puo' solo leggere).
+Il link e' personale: non darlo ad altri. Per toglierlo: "Scollega i calendari col link" nello stesso pannello.
+
+ (Per esperti) Collegamento in entrambe le direzioni: serve una chiave gratuita, da creare una volta sola.
+ Se la chiave c'e', "Collega Google/Outlook" usa questa invece del link.
+ GOOGLE
+  1. https://console.cloud.google.com  ->  nuovo progetto "Ghiotto"
+  2. "API e servizi" -> Libreria -> abilita "Google Calendar API"
+  3. "Schermata consenso OAuth": tipo Esterno, aggiungi il proprio indirizzo Gmail tra gli "utenti di test"
+  4. Credenziali -> Crea credenziali -> "ID client OAuth" -> tipo "App desktop"
+  5. Copia "ID client" e "Client secret" in  C:\Ghiotto\dati\impostazioni.json
+     nei campi  "GoogleClientId"  e  "GoogleClientSecret"  (a Ghiotto chiuso).
+ OUTLOOK / MICROSOFT
+  1. https://entra.microsoft.com -> Registrazioni app -> Nuova registrazione "Ghiotto"
+     Account supportati: "account personali Microsoft e di qualsiasi organizzazione"
+  2. Autenticazione -> Aggiungi piattaforma "App per dispositivi mobili e desktop" -> URI: http://localhost
+     e attiva "Consenti flussi client pubblici".
+  3. Copia "ID applicazione (client)" in impostazioni.json nel campo "MicrosoftClientId".
+
+
+THUNDERBIRD
+-----------
+Ghiotto legge le mail di Thunderbird in sola lettura (non cancella, non sposta, non invia nulla),
+comprese le vecchie e il testo dei PDF allegati. La prima lettura puo' durare a lungo:
+va in sottofondo con priorita' bassa. L'indice occupa circa il 5-10% della posta.
+Si spegne da: tasto destro -> Altro -> Posta.
+
+
+SE QUALCOSA NON VA
+------------------
+- Il registro degli errori e':  C:\Ghiotto\dati\ghiotto.log
+- Se Ghiotto non sente: controllare che il microfono sia quello predefinito in Windows
+  (Impostazioni -> Sistema -> Audio -> Input).
+- Parole capite male spesso: aggiungerle in  C:\Ghiotto\dati\correzioni.txt  una per riga, cosi':
+      sbagliato => giusto
+  e nomi di medici/parenti in  C:\Ghiotto\dati\vocabolario.txt  (uno per riga).
+- Se la voce di Ghiotto non parte: rilanciare INSTALLA.cmd (non cancella niente) e guardare se finisce con TUTTO OK.
+- Disinstallare: chiudere Ghiotto (tasto destro sull'icona -> Chiudi) e cancellare la cartella Ghiotto
+  e il collegamento sul Desktop.

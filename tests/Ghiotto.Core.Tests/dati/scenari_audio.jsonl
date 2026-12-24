@@ -1,0 +1,17 @@
+{"nome": "ventola_45dB", "modo": "wake", "dice": null, "atteso": "niente", "eventi": []}
+{"nome": "ventola_45dB", "modo": "command", "dice": null, "atteso": "niente", "eventi": []}
+{"nome": "ventola_35dB", "modo": "wake", "dice": null, "atteso": "niente", "eventi": []}
+{"nome": "ventola_35dB", "modo": "command", "dice": null, "atteso": "niente", "eventi": []}
+{"nome": "ventola_25dB", "modo": "wake", "dice": null, "atteso": "niente", "eventi": []}
+{"nome": "ventola_25dB", "modo": "command", "dice": null, "atteso": "niente", "eventi": []}
+{"nome": "risposta_si_su_ventola", "modo": "command", "dice": null, "atteso": "si", "eventi": [{"t": 2.96, "text": "Sì.", "wake": false, "eco": false}]}
+{"nome": "risposta_ok_su_ventola", "modo": "command", "dice": null, "atteso": "ok", "eventi": [{"t": 2.67, "text": "Ok.", "wake": false, "eco": false}]}
+{"nome": "risposta_no_su_ventola", "modo": "command", "dice": null, "atteso": "no", "eventi": [{"t": 2.54, "text": "No.", "wake": false, "eco": false}]}
+{"nome": "risposta_basta_su_ventola", "modo": "command", "dice": null, "atteso": "basta", "eventi": [{"t": 2.54, "text": "Basta.", "wake": false, "eco": false}]}
+{"nome": "risposta_grazie_su_ventola", "modo": "command", "dice": null, "atteso": "grazie", "eventi": [{"t": 2.7, "text": "grazie.", "wake": false, "eco": false}]}
+{"nome": "risposta_va bene grazie_su_ventola", "modo": "command", "dice": null, "atteso": "va bene grazie", "eventi": [{"t": 3.18, "text": "Va bene, grazie.", "wake": false, "eco": false}]}
+{"nome": "mentre_legge_si_cancella", "modo": "command", "dice": "Domani hai 2 impegni: a mezzogiorno la visita al dentista e alle 16 la farmacia. Ti serve altro?", "atteso": "si cancella", "eventi": [{"t": 4.47, "text": "Domani ai due impegni: a mezzogiorno la visita al dentista è allenata.", "wake": false, "eco": true}, {"t": 6.78, "text": "sedici la farmacia ti serve alto.", "wake": false, "eco": true}]}
+{"nome": "mentre_legge_basta", "modo": "command", "dice": "Domani hai 2 impegni: a mezzogiorno la visita al dentista e alle 16 la farmacia. Ti serve altro?", "atteso": "basta", "eventi": [{"t": 1.67, "text": "domani è due.", "wake": false, "eco": true}]}
+{"nome": "mentre_legge_nasconditi", "modo": "command", "dice": "Domani hai 2 impegni: a mezzogiorno la visita al dentista e alle 16 la farmacia. Ti serve altro?", "atteso": "nasconditi", "eventi": [{"t": 1.67, "text": "domani è due.", "wake": false, "eco": true}, {"t": 4.9, "text": "nasconditi.", "wake": false, "eco": true}]}
+{"nome": "mentre_legge_sparisci", "modo": "command", "dice": "Domani hai 2 impegni: a mezzogiorno la visita al dentista e alle 16 la farmacia. Ti serve altro?", "atteso": "sparisci", "eventi": [{"t": 1.67, "text": "domani e due.", "wake": false, "eco": true}]}
+{"nome": "solo_eco_saluto", "modo": "wake", "dice": "Buongiorno umano, hai degli impegni oggi, e sarà meglio tu li adempia: le scatolette di cibo non si pagano da sole.", "atteso": "niente", "eventi": [{"t": 3.72, "text": "Buongiorno umano, hai degli impegni oggi?", "wake": false, "eco": true}]}
